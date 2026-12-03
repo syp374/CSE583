@@ -75,7 +75,9 @@ missing_count = df_2016["Total"].isna().sum()
 
 print("\nNumber of time points with missing bicycle counts:", missing_count)
 
-# Number of 2016 time points with missing bicycle counts: 8784
+# Number of 2016 time points with missing bicycle counts: 1
+# .isna() gives True/False per row, and .sum() counts only the Trues
+#  8784 was actually the total number of 2016 rows, not the missing count!
 
 # Remove observations with missing bicycle counts or hours.
 df_2016 = df_2016.dropna(subset=["Total", "Hour"])
